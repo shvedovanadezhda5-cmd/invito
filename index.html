@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Добрый вечер</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: url('https://images.unsplash.com/photo-1612152328178-4a6c83d96429?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NTc0Mjk1NjF8&ixlib=rb-4.1.0&q=85') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      text-align: center;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+    }
+    .btn {
+      background: #d4af37;
+      color: #000;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Стили модального окна */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fdf6e3; /* бежевый */
+      border: 2px solid #d4af37; /* золотая рамка */
+      border-radius: 12px;
+      padding: 40px 30px;
+      width: 80%;
+      max-width: 550px;
+      color: #333;
+      font-size: 1.3em;
+      position: relative;
+      text-align: center; /* центрируем текст */
+      line-height: 1.8em;
+      font-family: 'Georgia', serif;
+    }
+    .modal-content p {
+      margin: 0;
+      font-style: italic;
+    }
+    .modal-content a {
+      color: #b8860b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 26px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>Sei invitato!</h1>
+    <p>Sei invitato a cena in un accogliente ristorante italiano 🍷🍝<br>
+       Data e ora: 10.09.2025, 20:00<br>
+       Luogo: Ristorante Como</p>
+    <button class="btn" onclick="openModal()">Verrò ❤️</button>
+  </div>
+
+  <!-- Модальное окно -->
+  <div class="modal" id="myModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <p>
+        🌹 Hai confermato l'appuntamento<br>
+        <strong>mercoledì 10 settembre 2025 alle 20:00</strong><br><br>
+        📍 Luogo: <a href="https://yandex.ru/maps/-/CLUFRZnp" target="_blank">Ristorante Como</a><br><br>
+        ✨ Obbligatorio presentarsi con <strong>fiori</strong> e <strong>puntualmente</strong>.<br><br>
+        🍷 Il tavolo è prenotato a nome <strong>Nadezhda</strong>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('myModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('myModal').style.display = 'none';
+    }
+    window.onclick = function(event) {
+      const modal = document.getElementById('myModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
